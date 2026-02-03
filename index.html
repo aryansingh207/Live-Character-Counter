@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Character Counter</title>
+  <style>
+    /* 1. DARK THEME STYLING */
+    body {
+      background-color: #0b1426; /* Deep navy from your image */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .message-box {
+      width: 500px;
+    }
+
+    /* 2. THE TEXTAREA STYLING */
+    textarea {
+      width: 100%;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.05); /* Semi-transparent */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      color: #cbd5e0;
+      font-size: 1.5rem;
+      resize: none; /* Prevents user from stretching the box */
+      outline: none;
+      box-sizing: border-box;
+      transition: border 0.3s;
+    }
+
+    /* Subtle glow when typing */
+    textarea:focus {
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* 3. THE COUNTER STYLING */
+    .counter {
+      text-align: right;
+      color: #a0aec0;
+      font-size: 1.8rem;
+      margin-top: 15px;
+    }
+
+    /* 4. DYNAMIC WARNING CLASS */
+    .limit-reached {
+      color: #ff4d4d;
+      animation: shake 0.2s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(5px); }
+      50% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="message-box">
+    <textarea id="textInput" placeholder="Type your message..." maxlength="150"></textarea>
+    <div class="counter">
+      <span id="charCount">0</span>/150
+    </div>
+  </div>
+
+  <script>
+    // SELECTING ELEMENTS
+    const textInput = document.getElementById('textInput');
+    const charCount = document.getElementById('charCount');
+    const maxLength = 150;
+
+    // LISTENING FOR INPUT
+    textInput.addEventListener('input', () => {
+      const length = textInput.value.length;
+      charCount.textContent = length;
+
+      // CHANGE COLOR IF LIMIT IS REACHED
+      if (length >= maxLength) {
+        charCount.parentElement.classList.add('limit-reached');
+      } else {
+        charCount.parentElement.classList.remove('limit-reached');
+      }
+    });
+  </script>
+
+</body>
+</html>
